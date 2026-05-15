@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سودوكو برو - 3 مستويات</title>
+<link rel="stylesheet" href="style.css/c.css">
+</head>
+<body>
+
+<div class="game-container">
+    <header class="game-header">
+        <div>
+            <h1>SUDOKU PRO</h1>
+            <div class="level-tag">المستوى: <span id="current-level-text">سهل</span></div>
+        </div>
+        <div class="stats-bar">
+            <div> <span id="timer">00:00</span></div>
+            <div class="error-txt"> <span id="errors">0 / 10</span></div>
+        </div>
+    </header>
+
+    <main class="sudoku-grid" id="grid"></main>
+
+    <div class="controls">
+        <button class="btn num-btn" data-val="1">1</button>
+        <button class="btn num-btn" data-val="2">2</button>
+        <button class="btn num-btn" data-val="3">3</button>
+        <button class="btn num-btn" data-val="4">4</button>
+        <button class="btn num-btn" data-val="5">5</button>
+        <button class="btn num-btn" data-val="6">6</button>
+        <button class="btn num-btn" data-val="7">7</button>
+        <button class="btn num-btn" data-val="8">8</button>
+        <button class="btn num-btn" data-val="9">9</button>
+        <button class="btn btn-del" id="del-btn">⌫</button>
+    </div>
+</div>
+
+<script src="script/script.js"></script>
+
+</body>
+</html>

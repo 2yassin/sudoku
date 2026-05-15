@@ -1,0 +1,164 @@
+:root {
+    --bg-dark: #020617;
+    --panel-bg: #0f172a;
+    --primary: #818cf8;
+    --accent: #4f46e5;
+    --error: #f43f5e;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --border-color: #334155;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.game-container {
+    width: 100%;
+    max-width: 450px;
+    padding: 20px;
+}
+
+/* الهيدر */
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+h1 {
+    margin: 0;
+    font-size: 24px;
+    color: var(--primary);
+    letter-spacing: 1px;
+}
+
+.level-tag {
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+.level-tag span {
+    color: var(--primary);
+    font-weight: bold;
+}
+
+.stats-bar {
+    background: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    padding: 10px 15px;
+    border-radius: 12px;
+    display: flex;
+    gap: 20px;
+    font-size: 14px;
+}
+
+.error-txt {
+    color: var(--error);
+}
+
+/* شبكة اللعب */
+.sudoku-grid {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    background: var(--border-color);
+    border: 3px solid var(--border-color);
+    border-radius: 12px;
+    gap: 1px;
+    aspect-ratio: 1/1;
+    margin: 20px 0;
+    overflow: hidden;
+}
+
+.tile {
+    background: var(--panel-bg);
+    border: none;
+    color: var(--primary);
+    font-size: 22px;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: 0.2s;
+    outline: none;
+}
+
+.tile:hover:not(.system-num) {
+    background: #1e293b;
+}
+
+.tile.selected {
+    background: var(--accent) !important;
+    color: white;
+}
+
+.tile.system-num {
+    background: rgba(30, 41, 59, 0.5);
+    color: var(--text-muted);
+    cursor: default;
+}
+
+.tile.error {
+    color: var(--error);
+    background: #450a0a;
+}
+
+/* حدود الـ 3x3 */
+.b-r {
+    border-right: 2px solid var(--text-muted) !important;
+}
+
+.b-b {
+    border-bottom: 2px solid var(--text-muted) !important;
+}
+
+/* لوحة الأرقام */
+.controls {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+}
+
+.btn {
+    background: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    color: white;
+    padding: 15px 0;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.1s;
+}
+
+.btn:active {
+    transform: scale(0.95);
+    background: var(--accent);
+}
+
+.btn-del {
+    background: #1e293b;
+    color: var(--text-muted);
+}
+
+/* رسالة الفوز */
+.win-screen {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.9);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
